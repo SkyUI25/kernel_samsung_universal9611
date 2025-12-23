@@ -152,8 +152,26 @@ def main():
         kver = match_and_get(r'"([^"]+)"', f.read())
     
     shutil.copyfile('out/arch/arm64/boot/Image', 'AnyKernel3/Image')
-    zipname = 'GrassKernel_{}_{}_{}.zip'.format(
-        args.target, variantStr, datetime.today().strftime('%Y-%m-%d'))
+    # --- CUSTOM ZIP NAME LOGIC ---
+    base_name = "Grass"
+
+    # Include KSU jika flag --no-ksu tidak dipakai
+    if not args.no_ksu:
+        base_name += "KSU"
+
+    # Variant (OneUI / AOSP)
+    variant_str = variantStr
+
+    # Target device uppercase
+    target_str = args.target.upper()
+
+    # Tanggal
+    date_str = datetime.today().strftime('%Y-%m-%d')
+
+    # Gabungkan jadi nama ZIP
+    zipname = f"{base_name}_{variant_str}_{target_str}_{date_str}.zip"
+    # --------------------------------
+
     os.chdir('AnyKernel3/')
     zip_files(zipname, [
         'Image', 

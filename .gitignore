@@ -136,3 +136,7 @@ kernel/configs/android-*.cfg
 out/
 toolchain
 toolchain/
+.zip
+
+*:Zone.Identifier
+
