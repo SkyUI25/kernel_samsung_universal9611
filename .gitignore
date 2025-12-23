@@ -137,6 +137,11 @@ out/
 toolchain
 toolchain/
 *.zip
+AnyKernel3/*.zip
+Image
+Image.gz
+Image.lz4
+
 
 *:Zone.Identifier
 
